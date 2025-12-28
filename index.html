@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analisis Spasial Zona Dampak Pertambangan terhadap Permukiman | Kabupaten Berau</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-title">Penerapan Sistem Informasi Geografis</div>
+            <div class="brand-sub">Kabupaten Berau, Kalimantan Timur</div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="beranda" class="section">
+            <div class="section-head">
+                <h1>
+                    Analisis Spasial Zona Dampak Pertambangan terhadap Permukiman Menggunakan Buffer
+                    di Kabupaten Berau, Kalimantan Timur
+                </h1>
+            </div>
+
+            <div class="card">
+                <p>
+                    Website ini menampilkan hasil analisis zona kedekatan antara aktivitas pertambangan dan permukiman
+                    menggunakan pendekatan Sistem Informasi Geografis (SIG). Analisis dilakukan dengan metode buffer
+                    berjarak 500 meter pada lokasi pertambangan di Kabupaten Berau, Kalimantan Timur, guna
+                    mengidentifikasi
+                    permukiman yang berada dalam zona potensi dampak secara spasial.
+                </p>
+            </div>
+
+            <div class="actions">
+                <a class="btn" href="#peta">Lihat Peta</a>
+                <a class="btn-outline" href="#hasil">Hasil</a>
+            </div>
+        </section>
+
+        <section id="peta" class="section">
+            <div class="section-head row">
+                <div>
+                    <h2>Peta Interaktif</h2>
+                </div>
+                <button class="btn" id="btnFullscreen" type="button">Buka Peta Penuh</button>
+            </div>
+
+            <div class="card map-card">
+                <!-- GANTI URL PETA DI SINI -->
+                <iframe id="mapFrame" class="mapframe" src="MAP_URL" title="Peta SIG" loading="lazy"></iframe>
+                <p class="note">
+                    Tips: gunakan kontrol zoom/layer pada peta. Klik objek untuk melihat informasi atribut (jika
+                    tersedia).
+                </p>
+            </div>
+        </section>
+
+        <section id="hasil" class="section">
+            <div class="section-head">
+                <h2>Hasil Singkat</h2>
+            </div>
+
+            <div class="card">
+                <p>
+                    Hasil analisis menunjukkan bahwa sejumlah permukiman di Kabupaten Berau berada dalam radius buffer
+                    500 meter
+                    dari lokasi pertambangan, yang mengindikasikan adanya kedekatan spasial antara aktivitas
+                    pertambangan
+                    dan kawasan permukiman.
+                </p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div>© 2025 • Visualisasi peta hasil analisis SIG berbasis web.</div>
+        </footer>
+    </main>
+
+    <script>
+        const MAP_URL = "https://annidadzra013.github.io/analisis_spasial/";
+
+        const mapFrame = document.getElementById("mapFrame");
+        mapFrame.src = MAP_URL;
+
+        document.getElementById("btnFullscreen").addEventListener("click", () => {
+            window.open(MAP_URL, "_blank", "noopener");
+        });
+
+        const links = document.querySelectorAll(".nav-link");
+        const sections = ["beranda", "peta", "hasil"].map(id => document.getElementById(id));
+
+        const onScroll = () => {
+            const y = window.scrollY + 140;
+            let currentId = "beranda";
+            for (const s of sections) {
+                if (s && s.offsetTop <= y) currentId = s.id;
+            }
+            links.forEach(a => {
+                a.classList.toggle("active", a.getAttribute("href") === "#" + currentId);
+            });
+        };
+
+        window.addEventListener("scroll", onScroll);
+        onScroll();
+    </script>
+</body>
+
+</html>
